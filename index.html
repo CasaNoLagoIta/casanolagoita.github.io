@@ -83,7 +83,8 @@
   .day.busy .n { text-decoration: line-through; }
   .day.busy .p { color: var(--busy); }
   .day.season { box-shadow: inset 0 0 0 1.5px var(--wood); }
-  .day.checkout-ok { cursor: pointer; }
+  .day.checkout-ok { background: transparent; border: 1.5px dashed var(--green); cursor: pointer; }
+  .day.checkout-ok .p { font-size: 9px; }
   .day.in-range { background: #bcd3c1; border-radius: 4px; }
   .day.sel { background: var(--green); color: #fff; }
   .day.sel .p { color: #d7e6da; }
@@ -220,14 +221,17 @@
       if (past) { b.classList.add("past"); b.disabled = true; }
       else if (busy && !canCheckout) { b.classList.add("busy"); b.disabled = true; b.setAttribute("aria-label", `${n}, reservado`); }
       else {
-        if (busy) b.classList.add("busy", "checkout-ok");
+        if (busy) { b.classList.add("checkout-ok"); b.querySelector(".p").textContent = "saída"; }
         const h = holidayOf(d);
         b.setAttribute("aria-label", `${n} de ${MESES[d.getMonth()]}, ${brl(price(d))} a noite${h ? `, ${h}` : ""}`);
         b.onclick = () => pick(d);
       }
       if (isPeak(d) && !past && !busy) b.classList.add("season");
       if (+d === +today) b.classList.add("today");
-      if (checkIn && +d === +checkIn || checkOut && +d === +checkOut) { b.classList.remove("busy"); b.classList.add("sel"); }
+      if (checkIn && +d === +checkIn || checkOut && +d === +checkOut) {
+        b.classList.remove("busy", "checkout-ok"); b.classList.add("sel");
+        if (busy && checkOut && +d === +checkOut) b.querySelector(".p").textContent = "saída";
+      }
       else if (checkIn && checkOut && d > checkIn && d < checkOut) b.classList.add("in-range");
       g.appendChild(b);
     }
