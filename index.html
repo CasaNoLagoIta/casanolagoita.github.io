@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa no Lago · Datas e valores</title>
+<meta name="description" content="Veja as datas livres e os valores da Casa no Lago, em Itá (SC), e reserve pelo WhatsApp.">
+<meta property="og:title" content="Casa no Lago · Itá">
+<meta property="og:description" content="Datas livres e valores. Reserve pelo WhatsApp.">
+<meta property="og:image" content="capa.jpg">
+<meta name="theme-color" content="#1f3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #ffffff;
+    --ink: #1d2a23;
+    --muted: #6b7569;
+    --line: #e4dfd3;
+    --green: #1f3a2e;
+    --green-soft: #e3ece4;
+    --wood: #a8643a;
+    --busy: #b9b3a6;
+    --wa: #1f8f4e;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 15px/1.45 Inter, system-ui, -apple-system, sans-serif;
+    padding-bottom: calc(140px + env(safe-area-inset-bottom));
+  }
+  .hero { position: relative; height: 230px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,25,18,.15) 0%, rgba(10,25,18,.65) 100%); }
+  .hero-text { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 1; color: #fff; text-align: center; }
+  .hero h1 { font: 600 38px/1 "Cormorant Garamond", serif; margin: 0; }
+  .hero h1 em { font-weight: 500; }
+  .hero p { margin: 8px 0 0; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; opacity: .92; }
+
+  main { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+  .card { background: var(--card); border-radius: 18px; margin-top: -14px; position: relative; z-index: 2;
+    padding: 18px 14px 16px; box-shadow: 0 6px 24px rgba(31,58,46,.08); }
+  .intro { text-align: center; margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .intro strong { color: var(--ink); font-weight: 600; }
+
+  .opts { display: flex; flex-direction: column; gap: 10px; margin: 0 0 16px; }
+  .opt-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg button { height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font: inherit; font-weight: 500; color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  .step { display: flex; align-items: center; justify-content: space-between; }
+  .step .ctl { display: flex; align-items: center; gap: 12px; }
+  .step button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 18px; color: var(--green); cursor: pointer; }
+  .step button:disabled { opacity: .3; cursor: default; }
+  .step output { min-width: 16px; text-align: center; font-weight: 600; }
+  .step small { color: var(--muted); font-size: 12px; }
+  .prices { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 13px; }
+  .prices th, .prices td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+  .prices th:first-child, .prices td:first-child { text-align: left; }
+  .prices th { font-weight: 500; color: var(--muted); font-size: 12px; }
+  .prices td { color: var(--ink); }
+  .nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .nav h2 { font: 600 24px/1 "Cormorant Garamond", serif; margin: 0; text-transform: capitalize; }
+  .nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card);
+    font-size: 18px; color: var(--green); cursor: pointer; }
+  .nav button:disabled { opacity: .3; cursor: default; }
+
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .wd { text-align: center; font-size: 11px; color: var(--muted); padding: 4px 0; text-transform: uppercase; letter-spacing: .04em; }
+  .day { aspect-ratio: 1 / 1.08; border: 0; border-radius: 10px; background: var(--green-soft); color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    font: inherit; padding: 0; cursor: pointer; position: relative; }
+  .day .n { font-size: 15px; font-weight: 600; line-height: 1; }
+  .day .p { font-size: 10px; color: var(--green); line-height: 1; font-weight: 500; }
+  .day.empty { background: transparent; cursor: default; }
+  .day.past { background: transparent; color: #c4c0b6; cursor: default; }
+  .day.past .p { display: none; }
+  .day.busy { background: transparent; color: var(--busy); cursor: default; }
+  .day.busy .n { text-decoration: line-through; }
+  .day.busy .p { color: var(--busy); }
+  .day.season { box-shadow: inset 0 0 0 1.5px var(--wood); }
+  .day.checkout-ok { cursor: pointer; }
+  .day.in-range { background: #bcd3c1; border-radius: 4px; }
+  .day.sel { background: var(--green); color: #fff; }
+  .day.sel .p { color: #d7e6da; }
+  .day.today .n::after { content: ""; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--wood); margin: 3px auto 0; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; margin-top: 14px; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+  .info { margin: 18px 4px 0; font-size: 13px; color: var(--muted); }
+  .info ul { margin: 6px 0 0; padding-left: 18px; }
+  .info li { margin: 3px 0; }
+  .upd { text-align: center; font-size: 12px; color: var(--muted); margin: 18px 0 0; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--card);
+    border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 24px rgba(31,58,46,.08); }
+  .bar-in { max-width: 480px; margin: 0 auto; }
+  .sum { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; min-height: 22px; }
+  .sum .dates { font-size: 13px; color: var(--muted); }
+  .sum .dates b { color: var(--ink); font-weight: 600; }
+  .sum .total { font: 600 22px/1 "Cormorant Garamond", serif; white-space: nowrap; }
+  .warn { color: var(--wood); font-size: 13px; }
+  .row { display: flex; gap: 8px; }
+  .clear { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 12px; padding: 0 14px; font: inherit; cursor: pointer; }
+  .wa { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 12px;
+    background: var(--wa); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .wa.off { background: #cfd6cf; pointer-events: none; }
+  .wa svg { width: 20px; height: 20px; }
+  .err { text-align: center; padding: 30px 10px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="capa.jpg" alt="Deck com ofurô e jardim da Casa no Lago, com o Lago de Itá ao fundo">
+  <div class="hero-text">
+    <h1>Casa no <em>Lago</em></h1>
+    <p>Datas e valores · Itá, SC</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="opts">
+      <div>
+        <div class="opt-label">Quantas pessoas?</div>
+        <div class="seg" id="casais">
+          <button data-c="1" aria-pressed="true">1 casal</button>
+          <button data-c="2" aria-pressed="false">2 casais</button>
+          <button data-c="3" aria-pressed="false">3 casais</button>
+        </div>
+      </div>
+      <div class="step">
+        <div><div class="opt-label" style="margin:0">Colchão extra</div><small id="colchao-preco"></small></div>
+        <div class="ctl"><button id="col-menos" aria-label="Menos colchão">−</button><output id="col">0</output><button id="col-mais" aria-label="Mais colchão">+</button></div>
+      </div>
+    </div>
+    <p class="intro">Toque no dia de <strong>chegada</strong> e depois no dia de <strong>saída</strong>.</p>
+    <div class="nav">
+      <button id="prev" aria-label="Mês anterior">‹</button>
+      <h2 id="month"></h2>
+      <button id="next" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--green-soft)"></i>Livre (valor da noite)</span>
+      <span><i class="sw" style="background:transparent;border:1px solid var(--busy)"></i>Reservado</span>
+      <span><i class="sw" style="box-shadow:inset 0 0 0 1.5px var(--wood)"></i>Fim de semana ou feriado</span>
+    </div>
+  </section>
+
+  <section class="info" id="info"></section>
+  <p class="upd" id="upd"></p>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="sum" id="sum"><span class="dates">Escolha as datas no calendário</span></div>
+    <div class="row">
+      <button class="clear" id="clear" hidden>Limpar</button>
+      <a class="wa off" id="wa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+        <span id="wa-text">Reservar pelo WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const DIAS = ["dom","seg","ter","qua","qui","sex","sáb"];
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+  const pad = n => String(n).padStart(2, "0");
+  const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const fmt = d => `${DIAS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let cfg, view = new Date(today.getFullYear(), today.getMonth(), 1);
+  let checkIn = null, checkOut = null;
+  const maxView = new Date(today.getFullYear(), today.getMonth() + 11, 1);
+
+  const $ = id => document.getElementById(id);
+
+  // A "night" is identified by its date (the night from that day to the next).
+  const WD = { dom: 0, seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, sab: 6 };
+  let casais = 1, colchoes = 0, weekendNights, holidayNights;
+  const holidayOf = d => holidayNights.get(key(d));
+  const isPeak = d => weekendNights.has(d.getDay()) || holidayNights.has(key(d));
+  const isBusy = d => { const k = key(d); return cfg.ocupadas.some(o => o.inicio <= k && k < o.fim); };
+  const price = d => (isPeak(d) ? cfg.precos.fim_de_semana : cfg.precos.meio_de_semana)[casais];
+  const extraPerNight = () => cfg.colchao_extra_cobranca === "noite";
+  const rangeFree = (a, b) => { for (let d = a; d < b; d = addDays(d, 1)) if (isBusy(d)) return false; return true; };
+  const short = v => v.toLocaleString("pt-BR");
+
+  function render() {
+    $("month").textContent = `${MESES[view.getMonth()]} ${view.getFullYear()}`;
+    $("prev").disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+    $("next").disabled = view >= maxView;
+    const g = $("grid");
+    g.innerHTML = DIAS.map(d => `<div class="wd">${d}</div>`).join("");
+    const first = view.getDay();
+    for (let i = 0; i < first; i++) g.insertAdjacentHTML("beforeend", `<div class="day empty"></div>`);
+    const last = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    for (let n = 1; n <= last; n++) {
+      const d = new Date(view.getFullYear(), view.getMonth(), n);
+      const b = document.createElement("button");
+      b.className = "day";
+      b.innerHTML = `<span class="n">${n}</span><span class="p">${short(price(d))}</span>`;
+      const past = d < today, busy = isBusy(d);
+      const canCheckout = checkIn && !checkOut && d > checkIn && rangeFree(checkIn, d);
+      if (past) { b.classList.add("past"); b.disabled = true; }
+      else if (busy && !canCheckout) { b.classList.add("busy"); b.disabled = true; b.setAttribute("aria-label", `${n}, reservado`); }
+      else {
+        if (busy) b.classList.add("busy", "checkout-ok");
+        const h = holidayOf(d);
+        b.setAttribute("aria-label", `${n} de ${MESES[d.getMonth()]}, ${brl(price(d))} a noite${h ? `, ${h}` : ""}`);
+        b.onclick = () => pick(d);
+      }
+      if (isPeak(d) && !past && !busy) b.classList.add("season");
+      if (+d === +today) b.classList.add("today");
+      if (checkIn && +d === +checkIn || checkOut && +d === +checkOut) { b.classList.remove("busy"); b.classList.add("sel"); }
+      else if (checkIn && checkOut && d > checkIn && d < checkOut) b.classList.add("in-range");
+      g.appendChild(b);
+    }
+    summary();
+  }
+
+  function pick(d) {
+    if (!checkIn || checkOut || d <= checkIn || !rangeFree(checkIn, d)) {
+      if (isBusy(d)) return;
+      checkIn = d; checkOut = null;
+    } else checkOut = d;
+    render();
+  }
+
+  function summary() {
+    const sum = $("sum"), wa = $("wa");
+    $("clear").hidden = !checkIn;
+    wa.classList.add("off"); wa.removeAttribute("href");
+    $("wa-text").textContent = "Reservar pelo WhatsApp";
+    if (!checkIn) { sum.innerHTML = `<span class="dates">Escolha as datas no calendário</span>`; return; }
+    if (!checkOut) { sum.innerHTML = `<span class="dates">Chegada <b>${fmt(checkIn)}</b> · agora toque na saída</span>`; return; }
+    let nights = 0, total = 0;
+    const min = cfg.minimo_noites || 1;
+    for (let d = checkIn; d < checkOut; d = addDays(d, 1)) { nights++; total += price(d); }
+    const extra = colchoes * (cfg.colchao_extra || 0) * (extraPerNight() ? nights : 1);
+    total += extra;
+    const quem = `${casais} ${casais === 1 ? "casal" : "casais"}${colchoes ? ` + ${colchoes} colchão extra` : ""}`;
+    const dates = `<b>${fmt(checkIn)}</b> → <b>${fmt(checkOut)}</b> · ${nights} ${nights === 1 ? "noite" : "noites"}<br>${quem}`;
+    if (nights < min) {
+      sum.innerHTML = `<span class="dates">${dates}<br><span class="warn">Mínimo de ${min} diárias</span></span>`;
+      return;
+    }
+    sum.innerHTML = `<span class="dates">${dates}</span><span class="total">${brl(total)}</span>`;
+    const full = d => `${fmt(d)}/${d.getFullYear()}`;
+    const msg = `Olá! Vi o calendário no Instagram e quero reservar a Casa no Lago.\n` +
+      `Chegada: ${full(checkIn)}\nSaída: ${full(checkOut)}\n${nights} diárias · ${quem}\n` +
+      `Total: ${brl(total)}\nAinda está livre?`;
+    wa.href = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`;
+    wa.classList.remove("off");
+  }
+
+  function info() {
+    const p = cfg.precos, ext = cfg.colchao_extra;
+    const row = c => `<tr><td>${c} ${c === 1 ? "casal" : "casais"}</td><td>${brl(p.meio_de_semana[c])}</td><td>${brl(p.fim_de_semana[c])}</td></tr>`;
+    const nomes = { dom: "domingo", seg: "segunda", ter: "terça", qua: "quarta", qui: "quinta", sex: "sexta", sab: "sábado" };
+    const fds = cfg.noites_fim_de_semana.map(n => nomes[n]).join(", ").replace(/, ([^,]*)$/, " e $1");
+    const proximos = cfg.feriados.filter(f => f.data >= key(today)).slice(0, 4)
+      .map(f => { const d = parse(f.data); return `${f.nome} (${pad(d.getDate())}/${pad(d.getMonth() + 1)})`; });
+    $("info").innerHTML = `
+      <table class="prices">
+        <tr><th>Valor da diária</th><th>Seg a qui</th><th>Fim de semana<br>e feriado</th></tr>
+        ${[1, 2, 3].map(row).join("")}
+      </table>
+      <ul>
+        <li>Mínimo de ${cfg.minimo_noites} diárias.</li>
+        <li>Fim de semana são as noites de ${fds}. Feriado vale para a véspera e o próprio dia${proximos.length ? `: ${proximos.join(", ")}` : ""}.</li>
+        ${ext ? `<li>Colchão extra: ${brl(ext)}${extraPerNight() ? " por diária" : " por estadia"}.</li>` : ""}
+        <li>O valor é uma estimativa. A reserva só vale depois de confirmada pelo WhatsApp.</li>
+      </ul>`;
+    $("colchao-preco").textContent = ext ? `${brl(ext)}${extraPerNight() ? " por diária" : " por estadia"}` : "";
+    if (cfg.atualizado_em) { const u = parse(cfg.atualizado_em); $("upd").textContent = `Calendário atualizado em ${pad(u.getDate())}/${pad(u.getMonth() + 1)}/${u.getFullYear()}`; }
+  }
+
+  document.querySelectorAll("#casais button").forEach(b => b.onclick = () => {
+    casais = +b.dataset.c;
+    document.querySelectorAll("#casais button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  });
+  const setCol = n => { colchoes = Math.max(0, Math.min(3, n)); $("col").textContent = colchoes; $("col-menos").disabled = colchoes === 0; $("col-mais").disabled = colchoes === 3; summary(); };
+  $("col-menos").onclick = () => setCol(colchoes - 1);
+  $("col-mais").onclick = () => setCol(colchoes + 1);
+
+  $("prev").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); };
+  $("next").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); };
+  $("clear").onclick = () => { checkIn = checkOut = null; render(); };
+
+  fetch("calendario.json", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => {
+      cfg = j; cfg.ocupadas ||= []; cfg.feriados ||= [];
+      weekendNights = new Set((cfg.noites_fim_de_semana || []).map(n => WD[n]));
+      holidayNights = new Map();
+      cfg.feriados.forEach(f => holidayNights.set(f.data, f.nome));
+      cfg.feriados.forEach(f => { const eve = key(addDays(parse(f.data), -1)); if (!holidayNights.has(eve)) holidayNights.set(eve, `véspera de ${f.nome}`); });
+      info(); setCol(0); render();
+    })
+    .catch(() => {
+      document.querySelector(".card").innerHTML = `<p class="err">Não foi possível carregar o calendário.<br>Fale com a gente no WhatsApp: (49) 98820-3043</p>`;
+      const wa = $("wa"); wa.href = "https://wa.me/5549988203043"; wa.classList.remove("off");
+    });
+})();
+</script>
+</body>
+</html>
