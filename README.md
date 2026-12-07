@@ -6,13 +6,15 @@ Tudo o que muda fica no arquivo `calendario.json`. O site se atualiza sozinho em
 
 ## Marcar uma reserva
 
-Em `ocupadas`, acrescente a chegada e a saída no formato ano-mês-dia:
+As datas ocupadas vêm da agenda "Reservas Casa no Lago" do Google Agenda. A cada 30 minutos o GitHub lê essa agenda e atualiza o site. Do Google Agenda sai só a data: nome, título e anotações do evento nunca vão para o site.
 
-```json
-{ "inicio": "2027-01-15", "fim": "2027-01-18" }
-```
+- **Evento com horário** (o jeito certo): da chegada até a saída, por exemplo de 15/01 14h a 18/01 11h. Bloqueia as noites de 15, 16 e 17. O dia 18 fica livre para outro hóspede chegar.
+- **Evento de dia inteiro**: cada dia do evento é uma noite ocupada. De 15/01 a 17/01 bloqueia as noites de 15, 16 e 17.
+- **Cancelou**: apague o evento. A data volta a ficar livre na próxima leitura.
 
-A noite do dia da saída continua livre, porque outro hóspede pode chegar nesse dia. Depois troque `atualizado_em` pela data de hoje.
+O link secreto da agenda fica guardado no segredo `GCAL_ICS_URL` do repositório (Settings → Secrets and variables → Actions). Sem ele, o site mantém as datas que já estão em `ocupadas`.
+
+Para forçar uma leitura na hora: Actions → Sincronizar agenda e publicar → Run workflow.
 
 ## Mudar valores
 
