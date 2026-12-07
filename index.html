@@ -217,7 +217,8 @@
       b.className = "day";
       b.innerHTML = `<span class="n">${n}</span><span class="p">${short(price(d))}</span>`;
       const past = d < today, busy = isBusy(d);
-      const canCheckout = checkIn && !checkOut && d > checkIn && rangeFree(checkIn, d);
+      const isOut = checkOut && +d === +checkOut;
+      const canCheckout = isOut || (checkIn && !checkOut && d > checkIn && rangeFree(checkIn, d));
       if (past) { b.classList.add("past"); b.disabled = true; }
       else if (busy && !canCheckout) { b.classList.add("busy"); b.disabled = true; b.setAttribute("aria-label", `${n}, reservado`); }
       else {
@@ -239,6 +240,9 @@
   }
 
   function pick(d) {
+    // Tapping a selected day again unselects it.
+    if (checkOut && +d === +checkOut) { checkOut = null; render(); return; }
+    if (checkIn && +d === +checkIn) { checkIn = checkOut = null; render(); return; }
     if (!checkIn || checkOut || d <= checkIn || !rangeFree(checkIn, d)) {
       if (isBusy(d)) return;
       checkIn = d; checkOut = null;
@@ -252,7 +256,7 @@
     wa.classList.add("off"); wa.removeAttribute("href");
     $("wa-text").textContent = "Reservar pelo WhatsApp";
     if (!checkIn) { sum.innerHTML = `<span class="dates">Escolha as datas no calendário</span>`; return; }
-    if (!checkOut) { sum.innerHTML = `<span class="dates">Chegada <b>${fmt(checkIn)}</b> · agora toque na saída</span>`; return; }
+    if (!checkOut) { sum.innerHTML = `<span class="dates">Chegada <b>${fmt(checkIn)}</b> · agora toque na saída<br>Toque de novo na chegada para desmarcar</span>`; return; }
     let nights = 0, total = 0;
     const min = cfg.minimo_noites || 1;
     for (let d = checkIn; d < checkOut; d = addDays(d, 1)) { nights++; total += price(d); }
