@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31",
+  "atualizado_em": "2027-01-01",
   "whatsapp": "5549988203043",
   "minimo_noites": 2,
   "precos": {
@@ -79,10 +79,5 @@
       "data": "2027-12-25"
     }
   ],
-  "ocupadas": [
-    {
-      "inicio": "2026-12-30",
-      "fim": "2027-01-01"
-    }
-  ]
+  "ocupadas": []
 }
